@@ -1,6 +1,6 @@
 \chapter{High Low Guessing Game}
 \label{chapter:RPS}
-\graphicspath{ {./Lab04HighLow/Fig} }
+\graphicspath{ {./Lab04HighLow/Fig/} }
 
 \section{Outcomes and Objectives}
 
@@ -19,23 +19,23 @@ learning objectives.
 \section{The Guessing Game}
 
 The guessing game is a two-person game where, one player is the guesser
-and the other, an honest, secret keeper. The game starts with the secret
+and the other is an honest secret keeper. The game starts with the secret
 keeper generating a \qty{secret number} between [0-15], inclusive. Once the \qty{secret number} is decided, the
 guesser makes a \emph{guess}, a number in the interval [0-15]
 inclusive, and tells this to the secret keeper. The
-secret keep then replies to the guesser if \qty{guess} is less than,
+secret keeper then replies to the guesser if \qty{guess} is less than,
 equal to, or greater than the \qty{secret number}. The game continues
 with repeated guesser/secret keeper exchanges until the guesser
 correctly identifies the \qty{secret number}.
 
 \begin{figure}[ht]
-    \includegraphics{image1.png}
+    \includegraphics[width=1\textwidth]{image1.png}
     \caption{The input and output you should use to realize the High/Low Guessing game.}
     \label{fig:inputOutputDevBoard}
 \end{figure}
 
 Your goal in this lab is to create a digital version of the guessing
-game using the development board using the inputs and outputs shown in
+game using the development board inputs and outputs shown in
 Figure~\ref{fig:inputOutputDevBoard}. In this case, the FPGA will play the role of secret keeper.
 You will enter a seed value using the \device{seed} slide switches. The
 seed value will be ``randomized'' into a 4-bit \qty{secret number}
@@ -62,7 +62,7 @@ keep track of this, every time that the player makes a guess, they
 increment the binary number on the \device{play} slide switches. When a
 slide switch is in the up position, the bit value is 1 and when in the
 down position, the bit value is 0. This means that the player needs to
-understand how to count in binary. In order to make keeping track of the
+understand how to count in binary. In order to visualize the
 number of guesses remaining, the number of illuminated green
 \device{playRemaining} LEDs will equal the number of guesses left. For
 example, if the binary value set on the \device{play} slide switches
@@ -76,15 +76,15 @@ guide to this design. Please note that lines with the same name in different pla
 are connected together. For example, the signal \hdl{randBut} connects the button input to the 2:1 mux in the
 upper left corner of  the FPGA.
 
-\begin{figure}[ht]
-    \includegraphics[width=0.6\paperwidth]{image2.png}
+\begin{figure}[h]
+    \includegraphics[width=0.7\paperwidth]{image2.png}
     \caption{System architecture for the guessing game.}
     \label{fig:guessGameSysArch}
 \end{figure}
 
 \section{Module: 2:1 Mux}
 
-A 2:1 multiplexer, a mux for short, is a basic building block in many
+A 2:1 multiplexer, mux for short, is a basic building block in many
 digital systems. The 2:1 mux shown in Figure~\ref{fig:2x1MuxSymbol}
 routes one of the two
 N-bit data inputs, \hdl{y0} or \hdl{y1} to the N-bit output, \hdl{F}, depending
@@ -92,8 +92,9 @@ on the value of a 1-bit select signal, \hdl{s}. When \hdl{s} = 0,
 \hdl{F = y0} and when \hdl{s} = 1, \hdl{F = y1}. In other word, \hdl{F}
 equals the \hdl{y} input whose subscript equals \hdl{s}.
 
-\begin{figure}[ht]
-    \includegraphics[width=0.4\paperwidth]{image3.png}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\paperwidth]{image3.png}
     \caption{The schematic representation of a 2:1 mux.}
     \label{fig:2x1MuxSymbol}
 \end{figure}
@@ -114,7 +115,7 @@ Listing~\ref{listing:2x1muxVerilog}.
  caption={Top, module definition for a 2:1 mux.  Bottom, module instantation
  of a 2:1 mux in Figure~\ref{fig:guessGameSysArch}.},
  label={listing:2x1muxVerilog},
- frame=single]
+ frame=single,float,floatplacement=H]
 // Module definition for the 2:1 mux
 module genericMux2x1(y1, y0, sel, f);
 
@@ -155,7 +156,8 @@ the two N-bit inputs \hdl{x} and \hdl{y} and sets one of the three
 outputs equal to 1, one's-hot output, depending on their relation to
 each other.
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
     \includegraphics[width=0.4\paperwidth]{image5.png}
     \caption{A schematic representation of a N-bit comparator.}
     \label{fig:comparatorSymbol}
@@ -182,7 +184,7 @@ Listing ~ref{listing:comparatorVerilog}.
  instantiation of a comparator in Figure~\ref{fig:comparatorSymbol}. Remove the
 component instantiation line break in your code.},
  label={listing:comparatorVerilog},
- frame=single]
+ frame=single,float,floatplacement=H]
 // Module definition for the comparator
 module genericComparator(x, y, gt, eq, lt);
 
@@ -193,7 +195,7 @@ genericComparator #(4) randVsGuess(randNum, guessSwitch, \
 
 Like the mux, the comparator is a generic module. This means that you
 need to specify the width of the \textbf{X} and \textbf{Y} vectors
-using the \#() specifier. The same warnings about vector size mismatch
+using the \hdl{\#()} specifier. The same warnings about vector size mismatch
 applies to comparators.
 
 \section{Module: hexToSevenSeg}
@@ -205,12 +207,13 @@ readable.
 \section{Module: 2:4 Decoder}
 
 The module labeled 2:4 decoder interprets the 2-bit input
-s\textsubscript{1}, s\textsubscript{0} as a 2-bit binary number that we
+\hdl{s\textsubscript{1}}, \hdl{s\textsubscript{0}} as a 2-bit binary number that we
 will call \textbf{s}. All the y outputs whose subscript is less than or
-equal to \textbf{s} will have an output of 1. All the y outputs whose
+equal to \textbf{s} will have an output of 1. All the \hdl{y} outputs whose
 subscript is greater than \textbf{s} will have an output of 0.
 
-\begin{figure}[ht]
+\begin{figure}[h]
+    \centering
     \includegraphics[width=0.3\paperwidth]{image6.png}
     \caption{A 2:4 decoder.}
     \label{fig:2x4decoderSymbol}
@@ -219,63 +222,82 @@ subscript is greater than \textbf{s} will have an output of 0.
 The first few rows for the truth table for the 2:4 decoder are shown in
 Table~\ref{table:decoderTruthTable}.
 
-\begin{longtable}[]{@{}
-        | >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1688}} |
-        >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1688}} |
-        >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1696}} |
-        >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1696}} |
-        >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1617}} |
-    >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1617}}|@{}}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{||c | c | c | c | c | c||} 
+     \hline
+     $s_1$ & $s_0$ & $y_3$ & $y_2$ & $y_1$ & $y_0$ \\ [0.5ex] 
+     \hline\hline
+     0 & 0 & 1 & 1 & 1 & 1 \\ 
+     \hline
+     0 & 1 & 0 & 1 & 1 & 1 \\
+     \hline
+     1 & 0 & 0 & 0 & 1 & 1 \\[1ex] 
+     \hline
+    \end{tabular}
     \caption{Partial truth table for the 2:4 decoder.}
     \label{table:decoderTruthTable}
-    \tabularnewline
-    \toprule()
-    \begin{minipage}[b]{\linewidth}\raggedright
-        s\textsubscript{1}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        s\textsubscript{0}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        y\textsubscript{3}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        y\textsubscript{2}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        y\textsubscript{1}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        y\textsubscript{0}
-    \end{minipage} \\
-    \midrule()
-    \endfirsthead
-    \toprule()
-    \begin{minipage}[b]{\linewidth}\raggedright
-        s\textsubscript{1}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        s\textsubscript{0}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        y\textsubscript{3}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        y\textsubscript{2}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        y\textsubscript{1}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        y\textsubscript{0}
-    \end{minipage} \\
-    \midrule()
-    \endhead
-    0 & 0 & 1 & 1 & 1 & 1 \\ \hline
-    0 & 1 & 0 & 1 & 1 & 1 \\ \hline
-    1 & 0 & 0 & 0 & 1 & 1 \\
-    \bottomrule()
-\end{longtable}
+    \end{table}
+
+% TODO Why are we using a long table here?
+% \begin{longtable}[]{@{}
+%         | >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1688}} |
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1688}} |
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1696}} |
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1696}} |
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1617}} |
+%     >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1617}}|@{}}
+%     \caption{Partial truth table for the 2:4 decoder.}
+%     \label{table:decoderTruthTable}
+%     \tabularnewline
+%     \toprule()
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         s\textsubscript{1}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         s\textsubscript{0}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         y\textsubscript{3}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         y\textsubscript{2}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         y\textsubscript{1}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         y\textsubscript{0}
+%     \end{minipage} \\
+%     \midrule()
+%     \endfirsthead
+%     \toprule()
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         s\textsubscript{1}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         s\textsubscript{0}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         y\textsubscript{3}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         y\textsubscript{2}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         y\textsubscript{1}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         y\textsubscript{0}
+%     \end{minipage} \\
+%     \midrule()
+%     \endhead
+%     0 & 0 & 1 & 1 & 1 & 1 \\ \hline
+%     0 & 1 & 0 & 1 & 1 & 1 \\ \hline
+%     1 & 0 & 0 & 0 & 1 & 1 \\
+%     \bottomrule()
+% \end{longtable}
 
 While this implementation may look odd, it converts the user's selection
 on the \textbf{play} slide-switches to show the correct number of plays
@@ -286,8 +308,8 @@ always/case statement similar to the one used to implement your
 hexToSevenSeg. You should put this Verilog code in the hiLow module as a
 (large) concurrent statement. \textbf{This means that you should not
 have a separate Verilog file for the 2:4 decoder.} Remember that the
-output type from an always/case statement must have the ``reg''
-qualifier, not ``wire''.
+output type from an always/case statement must have the ``\hdl{reg}''
+qualifier, not ``\hdl{wire}''.
 
 \section{Module: hiLowWin}
 
@@ -297,7 +319,8 @@ when the \textbf{hiLow}
 button is pressed. The ``I'' from ``wIn'' is needed because you cannot
 make a ``W'' on a 7-segment display.
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
     \includegraphics[width=0.5\paperwidth]{image7.png}
     \caption{The illuminated patterns to inform the guesser about the
     magnitude of their guess.}
@@ -313,7 +336,7 @@ Note that the code shown Listing~\ref{listing:hiLowWinVerilog} is incomplete.
 \begin{lstlisting}[language=Verilog,
  caption={Starter code for the hiLowWin module.},
  label={listing:hiLowWinVerilog},
- frame=single]
+ frame=single,floatplacement=H]
  always @(*)
     case ({hiLowBut, randGTguess, randEQguess, randLTguess})
         4'b0001: hiLowSeg = 7'bxxxxxxx;    // rand < guess   High
@@ -322,10 +345,11 @@ Note that the code shown Listing~\ref{listing:hiLowWinVerilog} is incomplete.
  \end{lstlisting}
 
 You should put this Verilog code in the hiLow module as one of the many
-concurrent statement. This means that you \uline{should not} have a
+concurrent statement. This means that you \textbf{should not} have a
 separate Verilog file for the hiLowWin. Remember that the output type
-from an always/case statement must have the ``reg'' qualifier, not
-``wire''.
+from an always/case statement must have the ``\hdl{reg}'' qualifier, not
+``\hdl{wire}''.
+
 
 \section{Module: LFSR}
 
@@ -335,10 +359,11 @@ value. Since we do not yet have storage devices in our class, we will
 implement a LFSR that performs a single iteration of the randomization
 step as shown in Figure~\ref{fig:lfsrOperation}.
 
-\begin{figure}[ht]
-    \includegraphics{image8.png}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=.9\paperwidth]{image8.png}
 \caption{A) A schematic illustration of a 4-bit LFSR operation. B) The
-input 4b'1110 produced the output 4b'1101.}
+input \hdl{4b'1110} produced the output \hdl{4b'1101}.}
 \label{fig:lfsrOperation}
 \end{figure}
 
@@ -351,10 +376,10 @@ I\textsubscript{0} where ``\^{}'' is the xor operation.
 Let's use Table~\ref{table:lfsrOperations} to
 understand what happens if the input in
 Figure~\ref{fig:lfsrOperation}
-was 7'b1110, which, when interpreted as a decimal number, is 14. The upper
+was \hdl{7'b1110}, which, when interpreted as a decimal number, is 14. The upper
 3-bits of output are formed by shifting the input left by one bit. The
 least significant bit of the output is formed by computing 1 \^{} 0
-which equals 1. The resulting output is 4'b1101, when interpreted as a
+which equals 1. The resulting output is \hdl{4'b1101}, when interpreted as a
 decimal number, equals 13. Fill in the next blank row of Table 2 using
 decimal 13 as an input. Repeat for the last row of the table.
 
@@ -414,7 +439,7 @@ decimal
 If you continued the output from the shift operation performed in Table~\ref{table:lfsrOperations}
 you would eventually find a decimal number that repeats because there
 are only 16 different combinations of 4-bits. Call this repeat number
-the nexus. The length of the sequence of numbers a nexus back to itself
+the nexus. The length of the sequence of numbers of a nexus back to itself
 is the length of the sequence. The length of the sequence generated by
 the operation in Figure~\ref{fig:lfsrOperation} is 15. This means that if Table 2 had 15 rows
 and you filled them all in, you would get 14 on the
@@ -429,7 +454,7 @@ Use the module declaration:\\
 \verb+ module lfsr(Seed, outputRand);+
 
 \item
-Make the input and outputs vectors with wire type.
+Make the input and outputs vectors with \hdl{wire} type.
 \item
 \protect\hypertarget{lfsr_verilog}{}{}Use 4 assign statements to give
 each bit of output a value.
@@ -437,7 +462,7 @@ each bit of output a value.
 \protect\hypertarget{lfsr_testbench}{}{}Complete the testbench for the
 lfsr module. Create timing diagram that asserts the four inputs listed
 in Table~\ref{table:lfsrOperations}
-waiting \#20 between inputs. Zoom to fill the available
+waiting \hdl{\#20} between inputs. Zoom to fill the available
 horizontal space with the waveform. Color inputs green and outputs
 red. Switch radix to unsigned decimal for input and output (right
     click on signal name in wave pane and select radix -\textgreater{}
@@ -457,24 +482,27 @@ module hiLow(seedSwitch, playSwitch, guessSwitch, randBut, hiLowBut,
 \end{verbatim}
 
 To complete this module, you will need to instantiate all the modules in
-Figure~\ref{fig:guessGameSysArch}. To provide guidance on this process
+Figure~\ref{fig:guessGameSysArch}. To provide guidance on this process,
 let's focus on the 2:1 mux from Figure~\ref{fig:snippetFromSysArch}.  This
-2:1 mux is repsoduced in Figure~\ref{fig:snippetFromSysArch}.
+2:1 mux is reproduced in Figure~\ref{fig:snippetFromSysArch}.
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
 \includegraphics{image9.png}
 \caption{A small piece of hardware from Figure~\ref{fig:guessGameSysArch}.}
 \label{fig:snippetFromSysArch}
 \end{figure}
 
+
+
 Let's write the Verilog code to instantiate the 2:1 mux.
-The first step that you need to take is to give EVERY signal in the
+The first step that you need to take is to give \textbf{every} signal in the
 system architecture a name or constant value. With respect to Figure~\ref{fig:snippetFromSysArch},
-the output of the 2:1 mux is already named \textbf{randSeg} and the
-select line is named \textbf{randBut}. The data input y1 will have a
-constant value \textbf{7b'1111111}, needed to produce a blank 7-segment
-display. The input y0 is the output from a hexToSevenSeg module, a signal
-named \textbf{randHex}.
+the output of the 2:1 mux is already named \hdl{randSeg} and the
+select line is named \hdl{randBut}. The data input \hdl{y1} will have a
+constant value \hdl{7b'1111111}, needed to produce a blank 7-segment
+display. The input \hdl{y0} is the output from a hexToSevenSeg module, a signal
+named \hdl{randHex}.
 
 The second step is to know the order of the parameters in the 2:1 mux
 module declaration. This was given earlier as:
@@ -518,17 +546,17 @@ pin assignment that you will compete next.
 \item
 The \verb+randBut, hiLowBut+ inputs are not vectors.
 \item
-Use a vector for the \verb+randSeg+ output with wire type.
+Use a vector for the \verb+randSeg+ output with \hdl{wire} type.
 \item
 Use a vector for the \verb+greenLEDs, hiLowSeg+ output with reg type.
 \item
-My module had 3 internal vectors (wire type) and 3 internal one bit
+My module had 3 internal vectors (\hdl{wire} type) and 3 internal one bit
 signals (shown in the system architecture).
 \end{itemize}
 
 \section{Testbench}
 
-Run the testbench for the hiLow module provided on Canvas. Produce a
+Run the testbench for the \emph{hiLow} module provided on Canvas. Produce a
 timing diagram with the following characteristics. Zoom to fill the
 available horizontal space with the waveform. Color inputs green and
 outputs red. Order the traces from top to bottom as shown in the
@@ -658,7 +686,7 @@ comments.
 \item
 \protect\hyperlink{lfsr_testbench}{Link} Complete the testbench for
 the lfsr module. Create timing diagram that asserts the four inputs
-listed in Table~\ref{table:lfsrOperations} waiting \#20 between inputs. Zoom to fill the
+listed in Table~\ref{table:lfsrOperations} waiting \hdl{\#20} between inputs. Zoom to fill the
 available horizontal space with the waveform. Color inputs green and
 outputs red. Switch radix to unsigned decimal for input and output
 (right click on signal name in wave pane and select radix

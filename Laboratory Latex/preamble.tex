@@ -8,6 +8,8 @@
 \usepackage{xcolor}
 \usepackage{graphicx}
 
+\usepackage{float}          % For Absolute figure/table placement
+
 \usepackage{dirtree}        % For the body of knowledge
 
 \usepackage{clipboard}        % opy/Pste for body of knowledge
@@ -39,16 +41,16 @@
 
 \usepackage{bookmark}
 
-% Use when nming signls, nming modules or writing HDL ode
+% Use when naming signals, naming modules or writing HDL code
 \newenvironment{hdl}    {\texttt}{\par}
 
-% Use when ssigning  nming to a piee o hrdwre
+% Use when assigning  naming to a piece o hardware
 \newenvironment{device}{\textbf}{\par}
 
-%  Use when desribing  vlue tht is not  nmed signl in hrdwre
+%  Use when desribing  value that is not  named signal in hardware
 \newenvironment{qty}{\emph}{\par}
 
-%  Use when desribing  vlue tht is not  nmed signl in hrdwre
+%  Use when desribing  value that is not  named signal in hardware
 \newenvironment{file}{\texttt}{\par}
 
 \usepackage{xurl}
