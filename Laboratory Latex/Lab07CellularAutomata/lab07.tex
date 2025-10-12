@@ -15,7 +15,7 @@ learning objectives.
     \item \Paste{HDL:Synthesis}
 \end{itemize}
 
-\section{1-dimensional cellular automata}
+\section{1-dimensional Cellular Automata}
 
 A common research theme in intelligent systems is emergent complexity.
 This is the idea that complex behavior can arise from an interconnected
@@ -32,9 +32,10 @@ right. The next state of each processing element depends on its current
 state and the current state of the neighbors to its immediate left and
 right. Let's explore the evolution of a 1-DCA using the setup shown in
 Figure~\ref{fig:exampleCA}, note that cells which are alive are shaded and cells which are
-dead, white.
+dead are white.
 
 \begin{figure}[ht]
+    \centering
     \includegraphics{image1.png}
     \caption{A 1-DCA consisting of 8 processing elements. Alive cells are
     shaded grey, dead white.}
@@ -59,65 +60,91 @@ elements are placed on a ring. This implies that the left neighbor of
 processing element C7 is C0 and the right neighbor of processing element
 of C0 is C7.
 
-\begin{longtable}[]{@{}
-        |  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1683}}|
-        >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2772}}|
-        >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3198}}|
-    >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2347}}|@{}}
-    \caption{The next state of a processing element depends on the
-    current state and the number of alive neighbors.} \label{table:caNextState} \tabularnewline
-    \toprule()
-    \begin{minipage}[b]{\linewidth}\raggedright
-        Cell
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        Current State
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \# Alive neighbors
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        Next State
-    \end{minipage} \\
-    \midrule()
+
+\begin{longtable}{|c|c|c|c|}
+    \caption{Next state of a processing element based on its current state and number of alive neighbors.}
+    \label{table:caNextState} \\
+    \hline
+    \textbf{Cell} & \textbf{Current State} & \textbf{\# Alive Neighbors} & \textbf{Next State} \\
+    \hline
     \endfirsthead
-    \toprule()
-    \begin{minipage}[b]{\linewidth}\raggedright
-        Cell
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        Current State
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \# Alive neighbors
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        Next State
-    \end{minipage} \\
-    \midrule()
+    
+    \hline
+    \textbf{Cell} & \textbf{Current State} & \textbf{\# Alive Neighbors} & \textbf{Next State} \\
+    \hline
     \endhead
-    C0 & Dead & & \\ \hline
-    C1 & Dead & & \\ \hline
-    C2 & Alive & 0 & \\ \hline
-    C3 & Dead & & \\ \hline
-    C4 & Alive & & Alive \\ \hline
-    C5 & Alive & & \\ \hline
-    C6 & Dead & & \\ \hline
-    C7 & Alive & & \\
-    \bottomrule()
-\end{longtable}
+    
+    C0 & Dead  &  &  \\ \hline
+    C1 & Dead  &  &  \\ \hline
+    C2 & Alive & 0 &  \\ \hline
+    C3 & Dead  &  &  \\ \hline
+    C4 & Alive &   & Alive \\ \hline
+    C5 & Alive &   &  \\ \hline
+    C6 & Dead  &   &  \\ \hline
+    C7 & Alive &   &  \\ \hline
+    
+    \end{longtable}
+
+    
+% \begin{longtable}[]{@{}
+%         |  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1683}}|
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2772}}|
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3198}}|
+%     >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2347}}|@{}}
+%     \caption{The next state of a processing element depends on the
+%     current state and the number of alive neighbors.} \label{table:caNextState} \tabularnewline
+%     \toprule()
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         Cell
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         Current State
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \# Alive neighbors
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         Next State
+%     \end{minipage} \\
+%     \midrule()
+%     \endfirsthead
+%     \toprule()
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         Cell
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         Current State
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \# Alive neighbors
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         Next State
+%     \end{minipage} \\
+%     \midrule()
+%     \endhead
+%     C0 & Dead & & \\ \hline
+%     C1 & Dead & & \\ \hline
+%     C2 & Alive & 0 & \\ \hline
+%     C3 & Dead & & \\ \hline
+%     C4 & Alive & & Alive \\ \hline
+%     C5 & Alive & & \\ \hline
+%     C6 & Dead & & \\ \hline
+%     C7 & Alive & & \\
+%     \bottomrule()
+% \end{longtable}
 
 You are going to build a digital system to calculate the next state of a
 9-element array of processing elements. In order to do this, you will
 need a way to easily specify the rule used to determine the next state
 of a cell because you are going to be able to change it. Before doing
-this let's agree to associate the value of 1 for an alive cell and
+this, let's agree to associate the value of 1 for an alive cell and
 illustrate it as a filled black square and associate the value 0 with a
 dead cell and will illustrate it as an empty square.
 
 We will formalize the next state rule by enumerating the next state of a
 cell for every configuration of its current state and its neighbor's
-state. Since a cell and it's two neighbors can each have two states,
+state. Since a cell and its two neighbors can each have two states,
 there are a total of 8 configurations. As an example, I've graphically
 illustrated the rule used in our previous example, in Figure~\ref{fig:caRule}. This
 arrangement shows the 8 configurations arranged so the binary code of
@@ -126,6 +153,7 @@ state for each configuration is shown below the current state
 configuration.
 
 \begin{figure}[ht]
+    \centering
     \includegraphics{image2.png}
     \caption{The next state of the center cell depends on the current state
     of a cell and its neighbors.}
@@ -160,6 +188,7 @@ the Sierpiński Triangle\footnote{\url{https://en.wikipedia.org/wiki/Sierpi\%C5\
 an elementary fractal.
 
 \begin{figure}[ht]
+    \centering
     \includegraphics[width=0.5\paperwidth]{image3.png}
     \caption{The evolution of a single alive cell (shown at top) under Rule 90.}
     \label{fig:caEvolution}
@@ -184,6 +213,7 @@ switches. Every time that the array is clocked, the
 \textbf{CurrentState} LEDs will show the array.
 
 \begin{figure}[ht]
+    \centering
     \includegraphics{image4.png}
     \caption{The input and output of the 1D cellular automata.}
     \label{fig:caDevBoard}
@@ -201,6 +231,7 @@ attached to the body of the button. This is more prone to happen if you
 quickly and sharply jab at the button.
 
 \begin{figure}[ht]
+    \centering
     \begin{tabular}{ccc }
         \includegraphics[width=0.3\paperwidth]{image5.png} &  & \includegraphics{image6.png} \\
         A  & & B \\
@@ -214,21 +245,21 @@ signal bouncing.}
 
 However, even the most casual of presses may generate switch bouncing,
 so you are going to design a digital circuit (an SR latch) to prevent
-this from happening. When you press the \textbf{sClk} button, the clock
-signal will be set. When you press the \textbf{rClk} button, the clk
-signal will be reset. If the \textbf{sClk} or bounces, the clock line
+this from happening. When you press the \hdl{sClk} button, the clock
+signal will be set. When you press the \hdl{rClk} button, the clk
+signal will be reset. If the \hdl{sClk} or bounces, the clock line
 will not bounce because this switch bounce will only cause the clk line
 to be repeatedly be set when it already set. Likewise, with the
-\textbf{rClk} signal repeatedly resetting the clk signal if
-\textbf{rClk} bounces. Finally, in order for you to know the state of
-the clk, its logic level is display on the \textbf{clk} LED.
+\hdl{rClk} signal repeatedly resetting the clk signal if
+\hdl{rClk} bounces. Finally, in order for you to know the state of
+the \hdl{clk}, its logic level is display on the \hdl{clk} LED.
 
-Since the buttons driving the rClk and sClk signals are logic 0 when
+Since the buttons driving the \hdl{rClk} and \hdl{sClk} signals are logic 0 when
 pressed, you will want to invert these two signals before feeding them
 into the SR latch as shown in Figure~\ref{fig:caSwitchBounce}B. Thus, to
 toggle the clock signal
-you will press/release the sClk button to set clk to 1. Then
-press/release the rClk button to clear the clk to 0. The back to sClk,
+you will press/release the \hdl{sClk} button to set clk to 1. Then
+press/release the \hdl{rClk} button to clear the clk to 0. The back to \hdl{sClk},
 etc\ldots{}
 
 \section{System Architecture}
@@ -237,12 +268,13 @@ The system architecture shown in Figure~\ref{fig:caSysArch} shows the overall or
 of the cellular automata. Slide switches {[}0-7{]} are used as initial
 state when the loadRun slide switch is set to 0. When the loadRun slide
 switch is set to 1, slide switches {[}0-7{]} are used as the evolution
-rule. The clock is generated by the SR latch whose inputs are sClk and
-rClk. The state of the cells are displayed on the 9 red LEDs. The
+rule. The clock is generated by the SR latch whose inputs are \hdl{sClk} and
+\hdl{rClk}. The state of the cells are displayed on the 9 red LEDs. The
 processing elements forming the array are called singleCell and
 discussed in the next section.
 
 \begin{figure}[ht]
+    \centering
 \includegraphics{image7.png}
 \caption{The system architecture of the cellularAutomata. Due to tight
 spacing, only the n inputs to cell8 and cell2 are shown.}
@@ -296,6 +328,7 @@ currentState in this figure was called Q in Figure~\ref{fig:caSysArch}. You shou
 to decipher the rest of the signal abbreviations used in Figure~\ref{fig:caSysArch}.
 
 \begin{figure}[ht]
+    \centering
 \includegraphics[width=0.3\paperwidth]{image8.png}
 \caption{The architecture and module interface for the singleCell module.}
 \label{fig:caSingleCell}
@@ -404,6 +437,7 @@ operation. Likewise, you can reorder the signals by dragging them. Your
 completed timing diagram should look something like Figure~\ref{fig:caTimeDiag}.
 
 \begin{figure}[ht]
+    \centering
 \includegraphics{image9.png}
 \caption{Partial timing diagram for the cellular automata.}
 \label{fig:caTimeDiag}
@@ -450,7 +484,7 @@ LEDR0 & \\
 >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}|@{}}
 \toprule()
 \begin{minipage}[b]{\linewidth}\raggedright
-sClk
+\hdl{sClk}
 \end{minipage} &
 \begin{minipage}[b]{\linewidth}\raggedright
 Key{[}3{]}
@@ -460,7 +494,7 @@ Key{[}3{]}
 \midrule()
 \endhead
 \begin{minipage}[t]{\linewidth}\raggedright
-rClk
+\hdl{rClk}
 \end{minipage} & Key{[}2{]} & Y15 \\ \hline
 \begin{minipage}[t]{\linewidth}\raggedright
 reset

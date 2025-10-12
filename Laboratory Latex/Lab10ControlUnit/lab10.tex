@@ -289,7 +289,7 @@ next state does not change. Thus, I prefer to use a case statement and
 leave the default case to be when the next state is equal to the current
 state.
 
-\begin{lstlisting}[language=Verilog,  frame=single]
+\begin{lstlisting}[language=Verilog,  frame=single,float,floatplacement=H]
     STOP_STATE:
         begin
             case({S2,S1})
@@ -401,7 +401,7 @@ When editing the do file for this lab, note the following.
   \begin{lstlisting}[language=Verilog,
  caption={Creating alias' for the binary codes of states in the do file uses requires knowing the binary code of each state, the name of each state and the color for each state.},
  label={listing:swCuDoFileState},
- frame=single]
+ frame=single,float,floatplacement=H]
  radix define States {
         ...
     4'b0010 "STOP"    -color red,

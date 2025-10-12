@@ -177,7 +177,7 @@ The Verilog code for the N-bit comparator is available on Canvas.
 When creating instances of the comparator, you will need to correctly
 order the signals in the module instantiation. To do this, follow the
 order shown in the module definition shown in the top two lines in
-Listing ~ref{listing:comparatorVerilog}.
+Listing ~\ref{listing:comparatorVerilog}.
 
 \begin{lstlisting}[language=Verilog,
  caption={Top, the module definition for the comparator.  Bottom, module
@@ -188,7 +188,7 @@ component instantiation line break in your code.},
 // Module definition for the comparator
 module genericComparator(x, y, gt, eq, lt);
 
-// Module instantiation for a compataror in the hiLow digital circuit
+// Module instantiation for a comparator in the hiLow digital circuit
 genericComparator #(4) randVsGuess(randNum, guessSwitch, \
          randGTguess, randEQguess, randLTguess);
 \end{lstlisting}
@@ -376,7 +376,7 @@ I\textsubscript{0} where ``\^{}'' is the xor operation.
 Let's use Table~\ref{table:lfsrOperations} to
 understand what happens if the input in
 Figure~\ref{fig:lfsrOperation}
-was \hdl{7'b1110}, which, when interpreted as a decimal number, is 14. The upper
+was \hdl{4'b1110}, which, when interpreted as a decimal number, is 14. The upper
 3-bits of output are formed by shifting the input left by one bit. The
 least significant bit of the output is formed by computing 1 \^{} 0
 which equals 1. The resulting output is \hdl{4'b1101}, when interpreted as a
@@ -737,7 +737,7 @@ The top warning always appears and the second is a result of an unused output on
 the adder (more about this in the next lab).
 
 \includegraphics{image11.png}
-Teh next error shows what happen when you accidentally leave a testbench as the
+The next error shows what happen when you accidentally leave a testbench as the
 top-level entity when attempting to synthesize.
 
 \includegraphics{image12.png}

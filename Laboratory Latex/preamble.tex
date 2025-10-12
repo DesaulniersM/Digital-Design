@@ -39,12 +39,14 @@
 
 \usepackage{pdflscape}
 
+\renewcommand{\chaptername}{Laboratory}
+
 \usepackage{bookmark}
 
 % Use when naming signals, naming modules or writing HDL code
 \newenvironment{hdl}    {\texttt}{\par}
 
-% Use when assigning  naming to a piece o hardware
+% Use when assigning  naming to a piece of hardware
 \newenvironment{device}{\textbf}{\par}
 
 %  Use when desribing  value that is not  named signal in hardware
@@ -61,7 +63,7 @@
 %\renewcommand*{\hypertarget}{\oldhypertarget\space}
 
 % Include only command for compiling individual chapters
-\includeonly{./Lab04HighLow/lab04}
+% \includeonly{./Lab04HighLow/lab04}
 
 \hypersetup{
     colorlinks=true,
