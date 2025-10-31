@@ -6,7 +6,7 @@
 
 The outcome of this lab is to design and simulate
 a control unit to control the datapath that stores and
-manipulates the information need to run a stopwatch.
+manipulates the information needed to run a stopwatch.
 Through this process you will achieve the following
 learning objectives.
 \begin{itemize}
@@ -20,12 +20,13 @@ learning objectives.
 
 From the previous lab, you should be familiar with the operation of our
 stopwatch. Briefly, our stopwatch allows a user to measure elapsed time
-and lap times of a competitive events. Our stopwatch measures time in
+and lap times of a competitive events. It measures time in
 increments of a tenth of a second, unit second and tens of seconds.
-Control input comes from 2 buttons called S1 and S2 according to the
-incomplete finite state machine shown in Figure~\ref{fig:swCuHighLevel}.
+Control input comes from 2 buttons, called \hdl{S1} and \hdl{S2}, according to the
+incomplete finite state machine (FSM) shown in Figure~\ref{fig:swCuHighLevel}.
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
     \includegraphics[width=0.4\paperwidth]{image1.png}
     \caption{ A digital stopwatch gets its input from 2 buttons and displays
         its output on a 7-segment display. The behavior of the stopwatch can be
@@ -35,31 +36,32 @@ incomplete finite state machine shown in Figure~\ref{fig:swCuHighLevel}.
 
 There are two reasons that the FSM shown in in Figure~\ref{fig:swCuHighLevel} is incomplete,
 it does not reflect the logic level of the buttons on the FPGA development board nor
-does it account for the time the user holds the S1 and S2 buttons down.
+does it account for the time the user holds the \hdl{S1} and \hdl{S2} buttons down.
 
-Figure~\ref{fig:swCuButtons} shows the schematic of the buttons (key1 \ldots key4) on the
+Figure~\ref{fig:swCuButtons} shows the schematic of the buttons (\hdl{key1} \ldots \hdl{key4}) on the
 C5G development board that you will use to control the operation of the
-stopwatch; the S1 and S2 buttons in Figure~\ref{fig:swCuHighLevel}. The buttons shown in the
+stopwatch; the \hdl{S1} and \hdl{S2} buttons in Figure~\ref{fig:swCuHighLevel}. The buttons shown in the
 schematic are in their nominal position -- not being pressed by a user.
 You should note that the contacts of each button (open circles) are
-disconnected. This leaves the right side of the button connected to VCC
+disconnected. This leaves the right side of the button connected to \hdl{VCC}
 through a resistor as well as the Altera FPGA. This resistor is called a
 pull-up resistor, and as its name implies, pulls the voltage on the
-right side of the push button up to VCC -- logic 1. When a button is
+right side of the push button up to \hdl{VCC} -- logic \hdl{1}. When a button is
 pressed, the contacts are connected and the right side of the push
 button is connected directly to ground, forcing the voltage on the
-respective FPGA pin to logic 0.
+respective FPGA pin to logic \hdl{0}.
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
     \includegraphics[width=0.4\paperwidth]{image2.png}
     \caption{FPGA development board buttons used to operate the stopwatch.}
     \label{fig:swCuButtons}
 \end{figure}
 
 To summarize the operation of the buttons shown in Figure~\ref{fig:swCuButtons}. When a user
-presses a button, the value on the respective FPGA pin is logic 0. When
+presses a button, the value on the respective FPGA pin is logic \hdl{0}. When
 a button is not pressed, the logic level of the corresponding FPGA pin
-is logic 1.
+is logic \hdl{1}.
 
 You will explore the reason that effect of the user holding down a
 button in the next section which introduces you to the finite state
@@ -73,7 +75,8 @@ word.  Each of these steps is outlined below.
 
 \subsection{State diagram for stopWatchControl}
 The state diagram for the stopwatch is shown in Figure~\ref{fig:swCuStateDiagram}.
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
     \includegraphics{image3.jpeg}
     \caption{The control unit for the stopwatch needs to account for the
     time the user holds the button down.}
@@ -81,27 +84,28 @@ The state diagram for the stopwatch is shown in Figure~\ref{fig:swCuStateDiagram
 \end{figure}
 The arcs between states are labeled with a Boolean condition, which when
 true, causes the FSM to make that transition. So for example, if the FSM
-is in the RUN state and the S2 button is pressed (buttons output 0 when
-pressed hence the arc labeled S2'), the FSM will transition to the R2S
+is in the RUN state and the \hdl{S2} button is pressed (buttons output \hdl{0} when
+pressed hence the arc labeled \hdl{S2}'), the FSM will transition to the \hdl{R2S}
 state (and stay there as long as the button is held down). When a number
 ``2'' appears in the middle of a state name, the number denotes the word
 ``to'' which is intended to mean moving from one state to another. The
 abbreviated names of the source/destination states are written on
 left/right side of the number ``2'' respectively. So for example, the
-state R2S stands for Run to Stop.
+state \hdl{R2S} stands for Run to Stop.
 
 These intermediate states are needed because the action of a user
 pressing a button takes a long time from the perspective of the 50MHz
 clock on the FPGA development board. For example, consider the incorrectly designed FSM
 shown in Figure~\ref{fig:swCuImproperFsm}. The intention of this design is to have the FSM
-transition from the STOP state to the RUN state when the user pressed
-the button S2 (remember that when S2 is pressed it outputs a logic 0,
-hence the arc labeled S2'). What actually happens is that the FSM
-rapidly toggles between the STOP and RUN states at 50MHz while the S2
-button is held down. When the user releases the S2 button there is a
-50/50 chance that the FSM will end-up in the STOP or RUN state.
+transition from the \hdl{STOP} state to the RUN state when the user pressed
+the button \hdl{S2} (remember that when \hdl{S2} is pressed it outputs a logic \hdl{0},
+hence the arc labeled \hdl{S2}'). What actually happens is that the FSM
+rapidly toggles between the \hdl{STOP} and \hdl{RUN} states at 50MHz while the \hdl{S2}
+button is held down. When the user releases the \hdl{S2} button there is a
+50/50 chance that the FSM will end-up in the \hdl{STOP} or \hdl{RUN} state.
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
     \includegraphics{image4.jpeg}
     \caption{An improperly constructed FSM for the stopwatch.}
     \label{fig:swCuImproperFsm}
@@ -114,113 +118,161 @@ have already completed some of these control words in the previous lab.
 Most of the new states are the states with ``2'' in them. We will call
 these ``transitional states'' because they move the control unit between
 stopwatch modes. When writing the control words in Table~\ref{table:swCuControlWord} you must
-follow the following 2 rules.
+follow the following two rules.
 
 \begin{enumerate}
     \def\labelenumi{\arabic{enumi})}
 \item
     Assign the cw{[}5{]} bit for transitional states the same value as the
-    cw{[}5{]} value for the destination state. So for example in the R2LR
-    state, set cw{[}5{]} to 1 because the cw{[}5{]} value in the destination
-    state, LAPRUN, is 1.
+    cw{[}5{]} value for the destination state. So for example in the \hdl{R2LR}
+    state, set cw{[}5{]} to \hdl{1} because the cw{[}5{]} value in the destination
+    state, \hdl{LAPRUN}, is \hdl{1}.
 \item
     Only have the timer counter counting up while the control unit is in
-    the RUN or LAPRUN states. We don't want the timer counting up in
+    the \hdl{RUN} or \hdl{LAPRUN} states. We don't want the timer counting up in
     intermediate states because these states do not have an ``INC''
     associated with them, and as a consequence, the tenth pulse from the
     timer counter would most likely be missed.
 \end{enumerate}
 
-\begin{longtable}[]{@{}
-    | >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
-    >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
-    >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
-    >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
-    >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}|
->{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}|@{}}
-\caption{Control word table for the stopwatch finite state
-machine shown in Figure~\ref{fig:swCuStateDiagram}.}\label{table:swCuControlWord}\tabularnewline
-\toprule()
-\begin{minipage}[b]{\linewidth}\raggedright
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}5{]}
 
-    2x1 mux
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}4{]}
+\begin{longtable}[H]{|l|c|c|c|c|c|}
+    \caption{Control word table for the stopwatch finite state machine shown in Figure~\ref{fig:swCuStateDiagram}.}
+    \label{table:swCuControlWord} \\
+    \hline
+    % first column is the row label; other columns use stacked headers
+     &
+    \shortstack{\textbf{cw[5]}\\2x1 mux} &
+    \shortstack{\textbf{cw[4]}\\lap register} &
+    \shortstack{\textbf{cw[3]}\\mod10 reset} &
+    \shortstack{\textbf{cw[2]}\\mod10 count} &
+    \shortstack{\textbf{cw[1:0]}\\timer counter} \\
+    \hline
+    % \endfirsthead
+    
+    % \hline
+    %  &
+    % \shortstack{\textbf{cw[5]}\\2x1 mux} &
+    % \shortstack{\textbf{cw[4]}\\lap register} &
+    % \shortstack{\textbf{cw[3]}\\mod10 reset} &
+    % \shortstack{\textbf{cw[2]}\\mod10 count} &
+    % \shortstack{\textbf{cw[1:0]}\\timer counter} \\
+    % \hline
+    % \endhead
+    
+    & 0 = mod10      & 1 = load    & 1 = reset & 1 = count up & 11 = load \\ \hline
+    & 1 = register   & 0 = hold    & 0 = hold  & 0 = hold     & 10 = count up \\ \hline
+    &                &             &           &              & 01 = not used \\ \hline
+    &                &             &           &              & 00 = hold \\ \hline
+    RESET   &             &             &           & 0            &  \\ \hline
+    STOP    &             &             &           &              &  \\ \hline
+    S2RES   &             &             &           &              &  \\ \hline
+    S2R     &             &             &           &              &  \\ \hline
+    RUN     &             &             &           &              &  \\ \hline
+    R2LR    & 1           &             &           &              &  \\ \hline
+    R2S     &             &             &           &              &  \\ \hline
+    INC     &             &             &           &              &  \\ \hline
+    LAPRUN  & 1           &             &           &              & 10 \\ \hline
+    LR2R    &             &             &           &              &  \\ \hline
+    LR2LS   &             &             &           &              &  \\ \hline
+    LAPINC  &             &             &           &              &  \\ \hline
+    LAPSTOP &             &             & 0         &              &  \\ \hline
+    LS2R    &             &             &           &              &  \\ \hline
+    LS2LR   &             &             &           &              &  \\ \hline
+    
+    \end{longtable}
+    
 
-    lap register
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}3{]}
+% \begin{longtable}[]{@{}
+%     | >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
+%     >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
+%     >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
+%     >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
+%     >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}|
+% >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}|@{}}
+% \caption{Control word table for the stopwatch finite state
+% machine shown in Figure~\ref{fig:swCuStateDiagram}.}\label{table:swCuControlWord}\tabularnewline
+% \toprule()
+% \begin{minipage}[b]{\linewidth}\raggedright
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}5{]}
 
-    mod 10 reset
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}2{]}
+%     2x1 mux
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}4{]}
 
-    mod10 count
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}1:0{]}
+%     lap register
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}3{]}
 
-    timer counter
-\end{minipage} \\
-\midrule()
-\endfirsthead
-\toprule()
-\begin{minipage}[b]{\linewidth}\raggedright
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}5{]}
+%     mod 10 reset
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}2{]}
 
-    2x1 mux
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}4{]}
+%     mod10 count
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}1:0{]}
 
-    lap register
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}3{]}
+%     timer counter
+% \end{minipage} \\
+% \midrule()
+% \endfirsthead
+% \toprule()
+% \begin{minipage}[b]{\linewidth}\raggedright
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}5{]}
 
-    mod 10 reset
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}2{]}
+%     2x1 mux
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}4{]}
 
-    mod10 count
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-    cw{[}1:0{]}
+%     lap register
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}3{]}
 
-    timer counter
-\end{minipage} \\
-\midrule()
-\endhead
-& 0 = mod10 & 1 = load & 1 = reset & 1 = count up & 11 = load \\ \hline
-& 1 = register & 0 = hold & 0 = hold & 0 = hold & 10 = count up \\ \hline
-& & & & & 01 = not used \\ \hline
-& & & & & 00 = hold \\ \hline
-RESET & & & & 0 & \\ \hline
-STOP & & & & & \\ \hline
-S2RES & & & & & \\ \hline
-S2R & & & & & \\ \hline
-RUN &  & & & & \\ \hline
-R2LR & 1 & & & & \\ \hline
-R2S & & & & & \\ \hline
-INC & & & & & \\ \hline
-LAPRUN & 1 & & & & 10 \\ \hline
-LR2R & & & & & \\ \hline
-LR2LS & & & & & \\ \hline
-LAPINC & & & & & \\ \hline
-LAPSTOP & & & 0 & & \\ \hline
-LS2R & & & & & \\ \hline
-LS2LR & & & & & \\
-\bottomrule()
-\end{longtable}
+%     mod 10 reset
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}2{]}
+
+%     mod10 count
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+%     cw{[}1:0{]}
+
+%     timer counter
+% \end{minipage} \\
+% \midrule()
+% \endhead
+% & 0 = mod10 & 1 = load & 1 = reset & 1 = count up & 11 = load \\ \hline
+% & 1 = register & 0 = hold & 0 = hold & 0 = hold & 10 = count up \\ \hline
+% & & & & & 01 = not used \\ \hline
+% & & & & & 00 = hold \\ \hline
+% RESET & & & & 0 & \\ \hline
+% STOP & & & & & \\ \hline
+% S2RES & & & & & \\ \hline
+% S2R & & & & & \\ \hline
+% RUN &  & & & & \\ \hline
+% R2LR & 1 & & & & \\ \hline
+% R2S & & & & & \\ \hline
+% INC & & & & & \\ \hline
+% LAPRUN & 1 & & & & 10 \\ \hline
+% LR2R & & & & & \\ \hline
+% LR2LS & & & & & \\ \hline
+% LAPINC & & & & & \\ \hline
+% LAPSTOP & & & 0 & & \\ \hline
+% LS2R & & & & & \\ \hline
+% LS2LR & & & & & \\
+% \bottomrule()
+% \end{longtable}
 
 \subsection{Verilog code for stopWatchControl}
 \label{subsubsection:swCuVerilog}
@@ -236,7 +288,7 @@ sections.
     each state. You will define the control word output for each state.
     This will include all the control words that you derived in the
     previous lab, plus some new control words for the intermediate states.
-    For example, the following is the control word for the STOP state.
+    For example, the following is the control word for the \hdl{STOP} state.
 \end{itemize}
 
 \hdl{localparam STOP\_CW = 6'b000000;}
@@ -247,7 +299,7 @@ sections.
     It does not matter what code you assign which state. These codes are
     mostly invisible. That said, you will want them handy when performing
     the simulation so that you know which state the control unit is in.
-    For example, the following is the state code that I used for the STOP
+    For example, the following is the state code that I used for the \hdl{STOP}
     state. Note, your codes can be different.
 \end{itemize}
 
@@ -261,7 +313,7 @@ sections.
     each state and simple associated the control word output with the
     appropriate control word for the state that the FSM is currently in.
     For example, the following is the case statement that I used to
-    associate the STOP state control word with the STOP state code.
+    associate the \hdl{STOP} state control word with the \hdl{STOP} state code.
 \end{itemize}
 
 \hdl{STOP\_STATE: cw = STOP\_CW;}
@@ -274,16 +326,17 @@ sections.
     to the STOP state by transition arcs in Figure~\ref{fig:swCuStopState}.
 \end{itemize}
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
 \includegraphics{image5.jpeg}
-\caption{All the states and with a transition arc connected to the STOP state.}
+\caption{All the states and with a transition arc connected to the \hdl{STOP} state.}
 \label{fig:swCuStopState}
 \end{figure}
 
-The next state logic for the STOP state embodies the 2 transition arcs
-leaving the STOP state in Figure~\ref{fig:swCuStopState}. If the FSM is in the STOP state and
-the S1 input equals 1 then the FSM should go to the S2RES state. This
-logic and the transition to the state S2R is provided in the following
+The next state logic for the \hdl{STOP} state embodies the two transition arcs
+leaving the \hdl{STOP} state in Figure~\ref{fig:swCuStopState}. If the FSM is in the \hdl{STOP} state and
+the \hdl{S1} input equals \hdl{1} then the FSM should go to the \hdl{S2RES} state. This
+logic and the transition to the state \hdl{S2R} is provided in the following
 code snippet. You must specify every possible next state, even when the
 next state does not change. Thus, I prefer to use a case statement and
 leave the default case to be when the next state is equal to the current
@@ -304,7 +357,7 @@ When writing code for the control unit, I want you to:
 
 \begin{itemize}
 \item
-    Use the controlUnit.v file provided in the Canvas folder as the
+    Use the \textbf{controlUnit.v} file provided in the Canvas folder as the
     starting point.
 \item
     Provide meaningful names to the wires in the module.
@@ -336,7 +389,7 @@ simulation. The goal of this simulation is to cover every transition arc
 in Figure~\ref{fig:swCuStateDiagram} so that you can be sure your code is working correct.
 
 The timing diagrams shown in Figure~\ref{fig:swCuSimTiming} show the tenths,
-S1 and S2 signals as they are manipulated by the testbench. These
+\hdl{S1} and \hdl{S2} signals as they are manipulated by the testbench. These
 signals will affect the state of the control unit according to Figure~\ref{fig:swCuStateDiagram}.
 Your task is to use these signals to determine what the state the
 control unit is in.
@@ -355,6 +408,7 @@ testbench, which one was it?
 
 \includegraphics{image10.png}
 \begin{figure}
+    \centering
     \caption{Timing diagram for the testbench for the testbench simulation}.
     \label{fig:swCuSimTiming}
 \end{figure}
@@ -394,8 +448,8 @@ When editing the do file for this lab, note the following.
     will associate each of these 4-bit values to a string and a color. The
     string should correspond to the name of the state and the color to
     something identifiable when the simulation is running. For example,
-    you may remember that I assigned STOP\_STATE =
-    4\textquotesingle b0010. This corresponds to the line
+    you may remember that I assigned \hdl{STOP\_STATE =
+    4\textquotesingle b0010}. This corresponds to the line
     ``4\textquotesingle b0010 "STOP" -color red,'' in Listing~\ref{listing:swCuDoFileState}
 
   \begin{lstlisting}[language=Verilog,
@@ -416,7 +470,8 @@ When editing the do file for this lab, note the following.
     shown in Figure~\ref{fig:swCuTestbenchTiming} of the state when you run the simulation.
 \end{itemize}
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \center
 \includegraphics[width=0.6\paperwidth]{image11.png}
 \caption{A small segment of the testbench simulation showing how
 Listing~\ref{listing:swCuDoFileState} encodes state names.}
@@ -425,7 +480,7 @@ Listing~\ref{listing:swCuDoFileState} encodes state names.}
 
 Run the entire simulation and compare the simulation output to Figure~\ref{fig:swCuSimTiming}.
 Use the results of the simulation to either correct Figure~\ref{fig:swCuSimTiming} or
-to correct your controlUnit.v code.
+to correct your \textbf{controlUnit.v} code.
 
 \section{Turn in}
 

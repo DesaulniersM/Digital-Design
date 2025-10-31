@@ -51,7 +51,7 @@
 \clipboard {bok:DaC}{Datapath and Control}
 \clipboard {bok:DaC_Architecture}{Datapath and Control Architecture}
 \clipboard {bok:DaC_Algorithm}{Algorithmic Language}
-\clipboard {bok:DaC_ControWord}{Design a control word table and spcify the control word values for every state.}
+\clipboard {bok:DaC_ControWord}{Design a control word table and specify the control word values for every state.}
 \clipboard {bok:DaC_Design}{Design}
 \clipboard {bok:DaC_Timing}{Using a timing for a datapath and control circuit to specify or verify proper operation.}
 \clipboard {VER}{Verilog }

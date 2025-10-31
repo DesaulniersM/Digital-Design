@@ -5,9 +5,9 @@
 \section{Outcomes and Objectives}
 
 The outcome of this lab is to design and simulate
-a datapath to store and manipulate the information need to run a stopwatch.
+a datapath to store and manipulate the information needed to run a stopwatch.
 Through this process you will achieve the following
-learning objectives.
+learning objectives:
 \begin{itemize}
     \item \Paste{bok:BMS_RegTran}
     \item \Paste{bok:DaC_Architecture}
@@ -19,26 +19,27 @@ learning objectives.
 
 A stopwatch is a device that is used to measure time intervals, usually
 in competitive events. The stopwatch that you will be designing gets its
-input from two buttons. The stopwatch will measure down to a 1/10th of a
+input from two buttons. The stopwatch will measure accurately to a 1/10th of a
 second. The time will be displayed using 3 digits which will represent
-tenths of a second, unit second and tens of seconds. As a result, the
+tenths of a second, unit second, and tens of seconds. As a result, the
 stopwatch is limited to measuring intervals of time from 0.1 second to
 99.9 seconds.
 
-The stopwatch's behavior is dictated by its 2 buttons called S1 and S2
-according to the finite state machine shown in Figure~\ref{fig:swDPbehavior}.
+The stopwatch's behavior is dictated by its 2 buttons, called \hdl{S1} and \hdl{S2},
+according to the finite state machine (FSM) shown in Figure~\ref{fig:swDPbehavior}.
 
-\begin{figure}[ht]
+\begin{figure}[H]
+    \centering
     \includegraphics[width=0.5\paperwidth]{image1.png}
     \caption{A digital stopwatch gets its input from 2 buttons and displays
         its output on a 7-segment display. The behavior of the stopwatch can be
-    described by this finite state machine (FSM).}
+    described by this FSM.}
     \label{fig:swDPbehavior}
 \end{figure}
 
-To make sense out of the FSM shown in Figure~\ref{fig:swDPbehavior}, its helpful to imagine
+To make sense of the FSM shown in Figure~\ref{fig:swDPbehavior}, it's helpful to imagine
 timing a 4-person relay race. In this race, each athlete runs one lap
-and then pass a baton to the next runner. The time required for a runner
+and then passes a baton to the next runner. The time required for a runner
 to complete one lap is called their split time. In order to measure each
 runner's split time, you need to be able to stop the displayed time
 while allowing the stopwatch to continue to run its internal timer. This
@@ -46,61 +47,61 @@ is called a lap feature. Let's explore how the lap feature works by
 timing the mile relay at a Mines track meet. As we go through this
 scenario, reference the finite state machine in Figure~\ref{fig:swDPbehavior}.
 
-Prior to the start of the race, you push button S1 putting the stopwatch
-into the RESET state. This clears the internal timer and the displayed
-time. The stopwatch automatically goes back to the STOP state. You are
-ready for the start of the race. You are ready when the gun goes off and
-immediately press button S2 putting the stopwatch into the RUN state.
-The internal timer is keeping track of the elapsed time and you this the
+Prior to the start of the race, you push the \hdl{S1} button, putting the stopwatch
+into the \hdl{RESET} state. This clears the internal timer and the displayed
+time. The stopwatch automatically goes back to the \hdl{STOP} state. You are
+ready for the start of the race. The gun goes off and you
+immediately press the \hdl{S2} button, putting the stopwatch into the \hdl{RUN} state.
+The internal timer is keeping track of the elapsed time and you see the
 displayed time changing to reflect the internal timer. As soon as the
-first runner who is finishing their lap hands the baton to the second
-runner, you press button S1 putting the stopwatch into the LAP RUN
+first runner hands the baton to the second
+runner, you press the \hdl{S1} button, putting the stopwatch into the \hdl{LAP RUN}
 state. This causes the displayed time to stop, showing the time at the
-instant you pressed button S1, while simultaneously allowing the
+instant you pressed \hdl{S1}, while simultaneously allowing the
 internal timer to keep running. The internal timer is now keeping track
 of the elapsed time since the start of the race. You calmy write down
-the displayed time on your clip board (made easier because it is not
-changing) and then press button S1 putting the stopwatch back into the
-RUN state. You repeat this process until the last runner comes in. As
-soon as they do, you press button S2 stopping the internal timer and
+the displayed time on your clipboard (made easier because it is not
+changing) and then press \hdl{S1} again, putting the stopwatch back into the
+\hdl{RUN} state. You repeat this process until the last runner comes in. As
+soon as they do, you press the  \hdl{S2} button, stopping the internal timer and
 showing the time the last runner crossed the finish line.
 
-In this scenario we did not put the stopwatch into the LAP STOP state --
+In this scenario, we did not put the stopwatch into the \hdl{LAP STOP} state --
 this state would stop the internal timer and keep the displayed time the
-moment the S1 button was pressed when the stopwatch was in the RUN
-state. You should also note, we did not talk about the INC and LAP INC
+moment the \hdl{S1} button was pressed when the stopwatch was in the \hdl{RUN}
+state. You should also note, we did not talk about the \hdl{INC} and \hdl{LAP INC}
 states. Let's explore them now.
 
 Clearly, the stopwatch does not increment the stored and displayed time
-at 50Mhz. The stored and displayed time count up every
+at 50Mhz. The stored and displayed time counts up every
 10\textsuperscript{th} of a second. This is managed by the
-counter/comparator at the top of Figure~\ref{fig:dpSWdatpath} which asserts the
+\hdl{counter/comparator} at the top of Figure~\ref{fig:dpSWdatpath} which asserts the
 \textbf{tenth} signal every 10\textsuperscript{th} of a second. This
-signal tells the FSM in Figure~\ref{fig:swDPbehavior} to transition from the RUN state to the
-INC state. In the INC state the stored time is incremented and the
-counter at the top of Figure~\ref{fig:dpSWdatpath} is reset back to 0. The LAP INC state
-performs a similar function for the LAP state.
+signal tells the FSM in Figure~\ref{fig:swDPbehavior} to transition from the \hdl{RUN} state to the
+\hdl{INC} state. In the {INC} state the stored time is incremented and the
+counter at the top of Figure~\ref{fig:dpSWdatpath} is reset back to \hdl{0}. The \hdl{LAP INC} state
+performs a similar function for the \hdl{LAP} state.
 
 To summarize:
 
 \begin{itemize}
     \item
-        RESET -- Reset the internal and displayed time values.
+    \hdl{RESET} -- Reset the internal and displayed time values.
     \item
-        STOP -- Stop the 10\textsuperscript{th} second timer and hold the
+    \hdl{STOP} -- Stop the 10\textsuperscript{th} second timer and hold the
         displayed time.
     \item
-        RUN -- Run the 10\textsuperscript{th} second timer and display the
+    \hdl{RUN} -- Run the 10\textsuperscript{th} second timer and display the
         stored time.
     \item
-        INC -- Increment the stored time
+    \hdl{INC} -- Increment the stored time
     \item
-        LAP RUN -- Run the 10\textsuperscript{th} second timer and hold the
+    \hdl{LAP RUN} -- Run the 10\textsuperscript{th} second timer and hold the
         displayed time.
     \item
-        LAP INC - Increment the stored time.
+    \hdl{LAP INC} - Increment the stored time.
     \item
-        LAP STOP -- Stop the 10\textsuperscript{th} second timer and hold the
+    \hdl{LAP STOP} -- Stop the 10\textsuperscript{th} second timer and hold the
         displayed time.
 \end{itemize}
 
@@ -109,29 +110,30 @@ To summarize:
 The datapath for the stopwatch is shown in Figure~\ref{fig:dpSWdatpath}. The behavior of the
 datapath to perform the functions of a stopwatch follows.
 
-\begin{figure}[ht]
-    \includegraphics{ image2.jpg}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\paperwidth]{image2.jpg}
     \caption{The datapath for the stopwatch has a 6-bit control word and
     displays the time on three 7-segment displays.}
     \label{fig:dpSWdatpath}
 \end{figure}
 
-The internal time is formed by the counter/comparator combination at the
-top of Figure~\ref{fig:dpSWdatpath}. The \textbf{clk} input from the Development Board runs
-at 50MHz. This will be the rate at which the \textbf{clkCnt} output from
-counter counts up. When \textbf{clkCnt} counts from 0 to 5,000,000 then
-1/10\textsuperscript{th} of a second has gone by. The \textbf{roll}
+The internal time is formed by the \hdl{counter/comparator} combination at the
+top of Figure~\ref{fig:dpSWdatpath}. The \hdl{clk} input from the Development Board runs
+at 50MHz. This will be the rate at which the \hdl{clkCnt} output from
+counter counts up. When \hdl{clkCnt} counts from \hdl{0} to \hdl{5,000,000} then
+1/10\textsuperscript{th} of a second has gone by. The \hdl{roll}
 signal indicates when 1/10\textsuperscript{th} of a second has gone by.
-The control unit you build will build in the next lab, will use this
+The control unit you will build in the next lab, will use this
 signal to coordinate incrementing the bank of mod 10 counters in the
 datapath. Note that the bank of mod 10 counters are incremented in a
-state called INC, that is not shown in Figure~\ref{fig:swDPbehavior}. The output of the mod10
-counters, \textbf{tenDigit}, \textbf{unitDigit} and \textbf{tenthDigit}
+state called \hdl{INC}, that is not shown in Figure~\ref{fig:swDPbehavior}. The output of the mod10
+counters, \hdl{tenDigit}, \hdl{unitDigit} and \hdl{tenthDigit}
 can be latched-up in the register bank so that the datapath can hold the
 displayed time while still allowing the bank of mod 10 counters to keep
 track of the elapsed time. The multiplexer controls what is displayed.
-The 4-bit digit representing a time digit, \textbf{tenDisp},
-\textbf{unitDisp} and \textbf{tenthDisp} are converted into a 7-segment
+The 4-bit digit representing a time digit, \hdl{tenDisp},
+\hdl{unitDisp} and \hdl{tenthDisp} are converted into a 7-segment
 pattern before leaving the datapath.
 
 To better understand the datapath, construct the control word for each
@@ -145,108 +147,151 @@ potential as an engineer.
 
 \begin{itemize}
     \item
-        RESET -- clear the values in the registers and counters
+    \hdl{RESET} -- clear the values in the registers and counters
     \item
-        STOP -- hold the timer counter and display the mod 10 counters
+    \hdl{STOP} -- hold the timer counter and display the mod 10 counters
     \item
-        RUN -- allow the timer counter to count up and display the mod 10
+    \hdl{RUN} -- allow the timer counter to count up and display the mod 10
         counters
     \item
-        INC -- clear the timer counter and increment the mod 10 counters
+    \hdl{INC} -- clear the timer counter and increment the mod 10 counters
     \item
-        RUN2LAP -- Latch up the mod 10 counters in the lap register
+    \hdl{RUN2LAP} -- Latch up the mod 10 counters in the lap register
     \item
-        LAP RUN -- allow the timer counter to count up, display the latched
+    \hdl{LAP RUN} -- allow the timer counter to count up, display the latched
         time
     \item
-        LAP INC -- clear the timer counter and increment the mod 10 counters
+    \hdl{LAP INC} -- clear the timer counter and increment the mod 10 counters
     \item
-        LAP STOP -- stop the timer counter and display the latched time
+    \hdl{LAP STOP} -- stop the timer counter and display the latched time
 \end{itemize}
 
-\begin{longtable}[]{@{}
-        | >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
-        >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
-        >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
-        >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
-        >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}|
-    >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}|@{}}
-    \caption{Control word table for the datapath shown in Figure~\ref{fig:dpSWdatpath}}
-    \label{table:swDPcontrolWord}\tabularnewline
-    \toprule()
-    \begin{minipage}[b]{\linewidth}\raggedright
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}5{]}}
 
-        \textbf{2x1 mux}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}4{]}}
+\begin{longtable}{|l|c|c|c|c|c|}
+    \caption{Control word table for the datapath shown in Figure~\ref{fig:dpSWdatpath}.}
+    \label{table:swDPcontrolWord} \\
+    \hline
+    % first column is the row label; other columns use stacked headers
+     & 
+    \shortstack{\textbf{cw[5]}\\\textbf{2x1 mux}} &
+    \shortstack{\textbf{cw[4]}\\\textbf{lap register}} &
+    \shortstack{\textbf{cw[3]}\\\textbf{mod10 reset}} &
+    \shortstack{\textbf{cw[2]}\\\textbf{mod10 count}} &
+    \shortstack{\textbf{cw[1:0]}\\\textbf{timer counter}} \\
+    \hline
+    % \endfirsthead
+    
+    % \hline
+    %  & 
+    % \shortstack{\textbf{cw[5]}\\\textbf{2x1 mux}} &
+    % \shortstack{\textbf{cw[4]}\\\textbf{lap register}} &
+    % \shortstack{\textbf{cw[3]}\\\textbf{mod10 reset}} &
+    % \shortstack{\textbf{cw[2]}\\\textbf{mod10 count}} &
+    % \shortstack{\textbf{cw[1:0]}\\\textbf{timer counter}} \\
+    % \hline
+    % \endhead
+    
+    % table body
+     & 0 = mod10 & 1 = load      & 1 = reset  & 1 = count up  & 11 = load \\ \hline
+     & 1 = register & 0 = hold   & 0 = hold   & 0 = hold      & 10 = count up \\ \hline
+     &              &            &            &               & 01 = not used \\ \hline
+     &              &            &            &               & 00 = hold \\ \hline
+    \hdl{RESET}    &              &            & 1          &               &  \\ \hline
+    \hdl{STOP}     &              &            &            &               &  \\ \hline
+    \hdl{RUN}      &              &            &            &               &  \\ \hline
+    \hdl{INC}      &              &            &            &               &  \\ \hline
+    \hdl{RUN2LAP}  & 1            &            &            & 0             &  \\ \hline
+    \hdl{LAP RUN}  &              &            &            &               & 10 \\ \hline
+    \hdl{LAP INC}  &              & 0          &            &               &  \\ \hline
+    \hdl{LAP STOP} & 1            &            &            &               &  \\ \hline
+    
+    \end{longtable}
 
-        \textbf{lap register}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}3{]}}
+    
 
-        \textbf{mod10 reset}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}2{]}}
+% \begin{longtable}[]{@{}
+%         | >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1666}}|
+%         >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}|
+%     >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}|@{}}
+%     \caption{Control word table for the datapath shown in Figure~\ref{fig:dpSWdatpath}}
+%     \label{table:swDPcontrolWord}\tabularnewline
+%     \toprule()
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}5{]}}
 
-        \textbf{mod10 count}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}1:0{]}}
+%         \textbf{2x1 mux}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}4{]}}
 
-        \textbf{timer counter}
-    \end{minipage} \\
-    \midrule()
-    \endfirsthead
-    \toprule()
-    \begin{minipage}[b]{\linewidth}\raggedright
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}5{]}}
+%         \textbf{lap register}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}3{]}}
 
-        \textbf{2x1 mux}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}4{]}}
+%         \textbf{mod10 reset}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}2{]}}
 
-        \textbf{lap register}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}3{]}}
+%         \textbf{mod10 count}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}1:0{]}}
 
-        \textbf{mod10 reset}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}2{]}}
+%         \textbf{timer counter}
+%     \end{minipage} \\
+%     \midrule()
+%     \endfirsthead
+%     \toprule()
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}5{]}}
 
-        \textbf{mod10 count}
-    \end{minipage} &
-    \begin{minipage}[b]{\linewidth}\raggedright
-        \textbf{cw{[}1:0{]}}
+%         \textbf{2x1 mux}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}4{]}}
 
-        \textbf{timer counter}
-    \end{minipage} \\
-    \midrule()
-    \endhead
-    & 0 = mod10 & 1 = load & 1 = reset & 1 = count up & 11 = load \\ \hline
-    & 1 = register & 0 = hold & 0 = hold & 0 = hold & 10 = count up \\ \hline
-    & & & & & 01 = not used \\ \hline
-    & & & & & 00 = hold \\ \hline
-    \textbf{RESET} & & & 1 & & \\ \hline
-    \textbf{STOP} & & & & & \\ \hline
-    \textbf{RUN} & & & & & \\ \hline
-    \textbf{INC} & & & & & \\ \hline
-    \textbf{RUN2LAP} & 1 & & & 0 & \\ \hline
-    \textbf{LAP RUN} & & & & & 10 \\ \hline
-    \textbf{LAP INC} & & 0 & & & \\ \hline
-    \textbf{LAP STOP} & 1 & & & & \\
-    \bottomrule()
-\end{longtable}
+%         \textbf{lap register}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}3{]}}
+
+%         \textbf{mod10 reset}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}2{]}}
+
+%         \textbf{mod10 count}
+%     \end{minipage} &
+%     \begin{minipage}[b]{\linewidth}\raggedright
+%         \textbf{cw{[}1:0{]}}
+
+%         \textbf{timer counter}
+%     \end{minipage} \\
+%     \midrule()
+%     \endhead
+%     & 0 = mod10 & 1 = load & 1 = reset & 1 = count up & 11 = load \\ \hline
+%     & 1 = register & 0 = hold & 0 = hold & 0 = hold & 10 = count up \\ \hline
+%     & & & & & 01 = not used \\ \hline
+%     & & & & & 00 = hold \\ \hline
+%     \textbf{RESET} & & & 1 & & \\ \hline
+%     \textbf{STOP} & & & & & \\ \hline
+%     \textbf{RUN} & & & & & \\ \hline
+%     \textbf{INC} & & & & & \\ \hline
+%     \textbf{RUN2LAP} & 1 & & & 0 & \\ \hline
+%     \textbf{LAP RUN} & & & & & 10 \\ \hline
+%     \textbf{LAP INC} & & 0 & & & \\ \hline
+%     \textbf{LAP STOP} & 1 & & & & \\
+%     \bottomrule()
+% \end{longtable}
 
 \hypertarget{link:swDpVerilog}{}{}
 Now that you have the control word figured out, you need to write the
@@ -259,13 +304,13 @@ Verilog code for the datapath. For the datapath module:
 
         \begin{itemize}
             \item
-                Use the module definitions from previous land and the Canvas lab
+                Use the module definitions from previous lab and the Canvas lab
                 folder for this lab.
         \end{itemize}
     \item
         Provide meaningful names to the wires in the module.
     \item
-        Properly tab-indent your code
+        Properly tab-indent your code.
 
         \begin{itemize}
             \item
@@ -287,10 +332,10 @@ as possible. Trust me, errors are much, much easier to find in a
 simulation.
 
 There is a practical consideration that will make the simulation more
-manageable. The counter-comparator combination in Figure~\ref{fig:dpSWdatpath} acts as a
+manageable. The \hdl{counter-comparator} combination in Figure~\ref{fig:dpSWdatpath} acts as a
 clock divider circuit. The counter counts up at 50MHz (the main
 oscillator frequency). The comparator checks when the count reaches
-5,000,000 = 0x4C4B40, meaning that a 1/10\textsuperscript{th} of a
+5,000,000 = \hdl{0x4C4B40}, meaning that a 1/10\textsuperscript{th} of a
 second has gone by. You do not want to have to run the counter to
 5,000,000 in your simulation, it would just take too long. To replace
 the 5,000,000 constant you need to go into the datapath.v module and
@@ -304,9 +349,9 @@ modify the following:
         Set the parameter \verb+N+ to 4, this sets the word size of the counter/comparator hardware.
 \end{itemize}
 
-You can use the parameter \textbf{N} as the generic parameter in
+You can use the parameter \hdl{N} as the generic parameter in
 component instantiation for generic components. For example,
-you will have the following genericCounter instantiation in your
+you will have the following \hdl{genericCounter} instantiation in your
 datapath - the use of the parameter value \hdl{\#(N)} as the width of the
 counter is legal syntax in Verilog as long as \hdl{N} is defined somewhere.
 
@@ -326,7 +371,7 @@ so that you can compare that to what your simulation actually producing.
 Any difference between these two indicate an error (either in your
 understanding or circuit behavior) that need to be fixed.
 
-To do this complete the entries in the following timing diagram figures.
+To do this, complete the entries in the following timing diagram figures.
 Use the code in the testbench to figure out the values for the control
 word and how long they are held. The control word does not necessarily
 change every 20ns. When it does not, you can just rewrite the control
@@ -361,22 +406,22 @@ to understand where your simulation is at and what behavior to expect.
 
     \begin{tabular}{p{3cm}p{3cm}p{3cm}}
         signal & radix & trace color \\ \hline
-        clk         & default     & green  \\
-        resetn         & default     & green  \\
-        cw         & hex         & yellow  \\
-        tenth         & default     & gold  \\
-        clkCnt         & hex         & red  \\
-        tenthDigit     & hex         & green  \\
-        tenthDisp     & hex         & green  \\
-        unitDigit     & hex         & greenyellow  \\
-        unitDisp     & hex         & greenyellow  \\
+        \hdl{clk}         & default     & green  \\
+        \hdl{resetn}         & default     & green  \\
+        \hdl{cw}         & hex         & yellow  \\
+        \hdl{tenth}         & default     & gold  \\
+        \hdl{clkCnt}         & hex         & red  \\
+        \hdl{tenthDigit}     & hex         & green  \\
+        \hdl{tenthDisp}     & hex         & green  \\
+        \hdl{unitDigit}     & hex         & greenyellow  \\
+        \hdl{unitDisp}     & hex         & greenyellow  \\
     \end{tabular}
 
     Once you have the do file complete, launch the testbench
-    simulation in ModelSim and compare the expected output
+    simulation in Questa and compare the expected output
     from Figure~\ref{figure:swDPtiming} against the actual
     output from your simulation.  Since you will not be synthesizing
-    your design, you need to ensure \underline{perfect} functionality
+    your design, you need to ensure \textbf{perfect} functionality
     as you will use this module in an upcoming lab.  Do this by
     looking for discrepancies starting at time 0 and only advancing
     the simulation when everything is correct. You will
