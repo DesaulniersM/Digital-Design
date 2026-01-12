@@ -5,10 +5,10 @@
 \section{Outcomes and Objectives}
 
 The outcome of this lab is to instantiate a guessing game using
-common logic building blocks.
+common logic building blocks
 on the FPGA development board.
 Through this process you will achieve the following
-learning objectives.
+learning objectives:
 \begin{itemize}
     \item \Paste{bok:CC_Combos}
     \item \Paste{bok:CC_Glue_Combo}
@@ -21,9 +21,9 @@ learning objectives.
 The guessing game is a two-person game where, one player is the guesser
 and the other is an honest secret keeper. The game starts with the secret
 keeper generating a \qty{secret number} between [0-15], inclusive. Once the \qty{secret number} is decided, the
-guesser makes a \emph{guess}, a number in the interval [0-15]
+guesser makes a \hdl{guess}, a number in the interval [0-15]
 inclusive, and tells this to the secret keeper. The
-secret keeper then replies to the guesser if \qty{guess} is less than,
+secret keeper then replies to the guesser if \hdl{guess} is less than,
 equal to, or greater than the \qty{secret number}. The game continues
 with repeated guesser/secret keeper exchanges until the guesser
 correctly identifies the \qty{secret number}.
@@ -37,35 +37,35 @@ correctly identifies the \qty{secret number}.
 Your goal in this lab is to create a digital version of the guessing
 game using the development board inputs and outputs shown in
 Figure~\ref{fig:inputOutputDevBoard}. In this case, the FPGA will play the role of secret keeper.
-You will enter a seed value using the \device{seed} slide switches. The
-seed value will be ``randomized'' into a 4-bit \qty{secret number}
+You will enter a \hdl{seed} value using the \hdl{seed} slide switches. The
+\hdl{seed} value will be ``randomized'' into a 4-bit \qty{secret number}
 using a linear feedback shift generator (more about this later).
-Pressing the \qty{rand} button reveals the 4-bit
+Pressing the \hdl{rand} button reveals the 4-bit
 \qty{secret number} as a 1-digit hexadecimal value on the
 \device{randValue} 7-segment displays. Obviously, the guesser should not
-press the \device{rand} button during regular game play.
+press the \hdl{rand} button during regular game play.
 
-The player will make their guess about the secret number on the
-\device{guess} slide switches. This \qty{guess} is compared to the
+The player will make their \hdl{guess} about the secret number on the
+\hdl{guess} slide switches. This \hdl{guess} is compared to the
 \emph{secret number} and the outcome is displayed on the \device{game}
-7-segment display when the \device{hiLow} button is pressed. The
+7-segment display when the \hdl{hiLow} button is pressed. The
 \textbf{game} 7-segment display will show:
 
 \begin{itemize}
-    \item   `H' when \qty{guess} $>$ \qty{secret number}
-    \item   `I' when \qty{guess} $=$  \qty{secret number}
-    \item   `L' when \qty{guess} $<$  \qty{secret number}
+    \item   `H' when \hdl{guess} $>$ \qty{secret number}
+    \item   `I' when \hdl{guess} $=$  \qty{secret number}
+    \item   `L' when \hdl{guess} $<$  \qty{secret number}
 \end{itemize}
 
 A player is only allowed 4 guesses to get the secret number. To
 keep track of this, every time that the player makes a guess, they
-increment the binary number on the \device{play} slide switches. When a
+increment the binary number on the \hdl{play} slide switches. When a
 slide switch is in the up position, the bit value is 1 and when in the
 down position, the bit value is 0. This means that the player needs to
 understand how to count in binary. In order to visualize the
 number of guesses remaining, the number of illuminated green
-\device{playRemaining} LEDs will equal the number of guesses left. For
-example, if the binary value set on the \device{play} slide switches
+\hdl{playRemaining} LEDs will equal the number of guesses left. For
+example, if the binary value set on the \hdl{play} slide switches
 equals 2, then the right-most 2 green LEDs would be
 illuminated. You should illuminate LEDs starting from the right side and
 increasing towards the left side.
@@ -133,9 +133,9 @@ that you can instantiate with different signal widths is called
 ``generic'' and often used in the module's name.  Often generics
 have a default value, for \hdl{genericMux2x1} it is 8-bit. This is
 worth mentioning because if you forget to include \hdl{\#(7)} in your
-instantation, the compiler will generate a warning that is easy to
+instantiation, the compiler will generate a warning that is easy to
 overlook and your design will not simulate or synthesize correctly.
-If you suspect this is occuring in your design,  look in the Compilation
+If you suspect this is occurring in your design,  look in the Compilation
 Report tab -\textgreater{} Analysis \& Synthesis folder -\textgreater{}
 Connectivity Checks folder. Click on the offending module and you will
 see the following error report.
@@ -225,10 +225,10 @@ Table~\ref{table:decoderTruthTable}.
 
 \begin{table}[H]
     \centering
-    \begin{tabular}{||c | c | c | c | c | c||} 
+    \begin{tabular}{|c | c | c | c | c | c|} 
      \hline
      $s_1$ & $s_0$ & $y_3$ & $y_2$ & $y_1$ & $y_0$ \\ [0.5ex] 
-     \hline\hline
+     \hline
      0 & 0 & 1 & 1 & 1 & 1 \\ 
      \hline
      0 & 1 & 0 & 1 & 1 & 1 \\
@@ -300,7 +300,7 @@ Table~\ref{table:decoderTruthTable}.
 % \end{longtable}
 
 While this implementation may look odd, it converts the user's selection
-on the \textbf{play} slide-switches to show the correct number of plays
+on the \hdl{play} slide-switches to show the correct number of plays
 remaining for the user on the LEDs.
 
 You should implement the 2:4 decoder in the hiLow module using an
@@ -315,7 +315,7 @@ qualifier, not ``\hdl{wire}''.
 
 The hiLowWin functionality converts the output from the comparator into
 the illuminated patterns shown in Figure~\ref{fig:hiLowWinDisplay}
-when the \textbf{hiLow}
+when the \hdl{hiLow}
 button is pressed. The ``I'' from ``wIn'' is needed because you cannot
 make a ``W'' on a 7-segment display.
 
@@ -380,61 +380,80 @@ was \hdl{4'b1110}, which, when interpreted as a decimal number, is 14. The upper
 3-bits of output are formed by shifting the input left by one bit. The
 least significant bit of the output is formed by computing 1 \^{} 0
 which equals 1. The resulting output is \hdl{4'b1101}, when interpreted as a
-decimal number, equals 13. Fill in the next blank row of Table 2 using
+decimal number, is 13. Fill in the next blank row of Table 2 using
 decimal 13 as an input. Repeat for the last row of the table.
 
-\begin{longtable}[]{@{}
-| >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1999}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1999}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2001}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2001}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2001}}|@{}}
-\caption{The first iteration of the LFSR shown in Figure~\ref{fig:lfsrOperation}
-when started at decimal 14.}
-\label{table:lfsrOperations}
-\tabularnewline
-\toprule()
-\begin{minipage}[b]{\linewidth}\raggedright
-O\textsubscript{3}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-O\textsubscript{2}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-O\textsubscript{1}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-O\textsubscript{0}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-decimal
-\end{minipage} \\
-\midrule()
-\endfirsthead
-\toprule()
-\begin{minipage}[b]{\linewidth}\raggedright
-O\textsubscript{3}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-O\textsubscript{2}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-O\textsubscript{1}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-O\textsubscript{0}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-decimal
-\end{minipage} \\
-\midrule()
-\endhead
-1 & 1 & 1 & 0 & 14 \\ \hline
-1 & 1 & 0 & 1 & 13 \\ \hline
-& & & & \\ \hline
-& & & & \\
-\bottomrule()
+\begin{longtable}{|c|c|c|c|c|}
+    \caption{The first iteration of the LFSR shown in Figure~\ref{fig:lfsrOperation} when started at decimal 14.}
+    \label{table:lfsrOperations} \\
+    \hline
+    \textbf{O\textsubscript{3}} & \textbf{O\textsubscript{2}} & \textbf{O\textsubscript{1}} & \textbf{O\textsubscript{0}} & \textbf{decimal} \\
+    \hline
+    \endfirsthead
+    \hline
+    \textbf{O\textsubscript{3}} & \textbf{O\textsubscript{2}} & \textbf{O\textsubscript{1}} & \textbf{O\textsubscript{0}} & \textbf{decimal} \\
+    \hline
+    \endhead
+    1 & 1 & 1 & 0 & 14 \\ \hline
+    1 & 1 & 0 & 1 & 13 \\ \hline
+     & & & & \\ \hline
+     & & & & \\ 
+    \hline
 \end{longtable}
+
+
+% \begin{longtable}[]{@{}
+% | >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1999}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1999}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2001}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2001}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2001}}|@{}}
+% \caption{The first iteration of the LFSR shown in Figure~\ref{fig:lfsrOperation}
+% when started at decimal 14.}
+% \label{table:lfsrOperations}
+% \tabularnewline
+% \toprule()
+% \begin{minipage}[b]{\linewidth}\raggedright
+% O\textsubscript{3}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% O\textsubscript{2}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% O\textsubscript{1}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% O\textsubscript{0}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% decimal
+% \end{minipage} \\
+% \midrule()
+% \endfirsthead
+% \toprule()
+% \begin{minipage}[b]{\linewidth}\raggedright
+% O\textsubscript{3}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% O\textsubscript{2}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% O\textsubscript{1}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% O\textsubscript{0}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% decimal
+% \end{minipage} \\
+% \midrule()
+% \endhead
+% 1 & 1 & 1 & 0 & 14 \\ \hline
+% 1 & 1 & 0 & 1 & 13 \\ \hline
+% & & & & \\ \hline
+% & & & & \\
+% \bottomrule()
+% \end{longtable}
 
 If you continued the output from the shift operation performed in Table~\ref{table:lfsrOperations}
 you would eventually find a decimal number that repeats because there
@@ -446,7 +465,7 @@ and you filled them all in, you would get 14 on the
 14\textsuperscript{th} row. Can you figure out what number is excluded
 from the sequence?
 
-For the lfsr module, you need to:
+For the LFSR module, you need to:
 
 \begin{itemize}
 \item
@@ -460,7 +479,7 @@ Make the input and outputs vectors with \hdl{wire} type.
 each bit of output a value.
 \item
 \protect\hypertarget{lfsr_testbench}{}{}Complete the testbench for the
-lfsr module. Create timing diagram that asserts the four inputs listed
+LFSR module. Create timing diagram that asserts the four inputs listed
 in Table~\ref{table:lfsrOperations}
 waiting \hdl{\#20} between inputs. Zoom to fill the available
 horizontal space with the waveform. Color inputs green and outputs
@@ -517,7 +536,7 @@ Define the width of the data input and data output of the mux
 (7-bits),
 \item
 Give the 2:1 mux instance a descriptive and unique name.
-For example, \textbf{muxHex},
+For example, \textbf{muxHex}.
 \item
 Put the system architecture signals in their corresponding locations
 in the module
@@ -556,7 +575,7 @@ signals (shown in the system architecture).
 
 \section{Testbench}
 
-Run the testbench for the \emph{hiLow} module provided on Canvas. Produce a
+Run the testbench for the \hdl{hiLow} module provided on Canvas. Produce a
 timing diagram with the following characteristics. Zoom to fill the
 available horizontal space with the waveform. Color inputs green and
 outputs red. Order the traces from top to bottom as shown in the
@@ -582,82 +601,146 @@ Figure~\ref{fig:inputOutputDevBoard} and the information
 in the board User Guide to determine the FPGA pins associated with the
 input and output devices used by the hiLow module.
 
-\begin{longtable}[]{@{}
-|  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3396}}|
->{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3718}}|
->{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2886}}|@{}}
-\toprule()
-\caption{Pin-Assignment for the High Low Guessing Game.}
-\label{table:hlggPinAssignment} \tabularnewline
-Segment & randSeg & hiLowSeg \\
-\midrule()
-\endhead
-seg{[}6{]} & PIN\_AC22 & PIN\_Y18 \\ \hline
-seg{[}5{]} & & \\ \hline
-seg{[}4{]} & & \\ \hline
-seg{[}3{]} & & \\ \hline
-seg{[}2{]} & & \\ \hline
-seg{[}1{]} & & \\ \hline
-seg{[}0{]} & & \\
-\bottomrule()
+\begin{longtable}{|c|c|c|}
+    \caption{Pin-Assignment for the High Low Guessing Game.}
+    \label{table:hlggPinAssignment} \\
+    \hline
+    \textbf{Segment} & \textbf{randSeg} & \textbf{hiLowSeg} \\ 
+    \hline
+    % \endfirsthead
+    % \hline
+    % \textbf{Segment} & \textbf{randSeg} & \textbf{hiLowSeg} \\ 
+    % \hline
+    % \endhead
+    seg{[}6{]} & PIN\_AC22 & PIN\_Y18 \\ \hline
+    seg{[}5{]} & & \\ \hline
+    seg{[}4{]} & & \\ \hline
+    seg{[}3{]} & & \\ \hline
+    seg{[}2{]} & & \\ \hline
+    seg{[}1{]} & & \\ \hline
+    seg{[}0{]} & & \\ 
+    \hline
+    \end{longtable}
+
+% \begin{longtable}[]{@{}
+% |  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3396}}|
+% >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3718}}|
+% >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2886}}|@{}}
+% \toprule()
+% \caption{Pin-Assignment for the High Low Guessing Game.}
+% \label{table:hlggPinAssignment} \tabularnewline
+% Segment & randSeg & hiLowSeg \\
+% \midrule()
+% \endhead
+% seg{[}6{]} & PIN\_AC22 & PIN\_Y18 \\ \hline
+% seg{[}5{]} & & \\ \hline
+% seg{[}4{]} & & \\ \hline
+% seg{[}3{]} & & \\ \hline
+% seg{[}2{]} & & \\ \hline
+% seg{[}1{]} & & \\ \hline
+% seg{[}0{]} & & \\
+% \bottomrule()
+% \end{longtable}
+
+\begin{longtable}{|c|c|c|c|}
+    \hline
+     & \textbf{seedSwitch} & \textbf{playSwitch} & \textbf{guessSwitch} \\ 
+    \hline
+    % \endfirsthead
+    % \hline
+    %  & \textbf{seedSwitch} & \textbf{playSwitch} & \textbf{guessSwitch} \\ 
+    % \hline
+    % \endhead
+    slide{[}3{]} & PIN\_AE19 & N/A & \\ \hline
+    slide{[}2{]} & & N/A & \\ \hline
+    slide{[}1{]} & & & \\ \hline
+    slide{[}0{]} & & & \\ 
+    \hline
 \end{longtable}
 
-\begin{longtable}[]{@{}
-|  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2596}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2505}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2542}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2357}}|@{}}
-\toprule()
-& seedSwitch & playSwitch & guessSwitch \\
-\midrule()
-\endhead
-slide{[}3{]} & PIN\_AE19 & N/A & \\  \hline
-slide{[}2{]} & & N/A & \\ \hline
-slide{[}1{]} & & & \\ \hline
-slide{[}0{]} & & & \\
-\bottomrule()
-\end{longtable}
+% \begin{longtable}[]{@{}
+% |  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2596}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2505}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2542}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2357}}|@{}}
+% \toprule()
+% & seedSwitch & playSwitch & guessSwitch \\
+% \midrule()
+% \endhead
+% slide{[}3{]} & PIN\_AE19 & N/A & \\  \hline
+% slide{[}2{]} & & N/A & \\ \hline
+% slide{[}1{]} & & & \\ \hline
+% slide{[}0{]} & & & \\
+% \bottomrule()
+% \end{longtable}
 
-\begin{longtable}[]{@{}
-|  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3334}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3334}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}|@{}}
-\toprule()
+\begin{longtable}{|c|c|c|}
+    \hline
+    randBut & Key{[}3{]} & \hspace{20mm} \\ 
+    \hline
+    % \endfirsthead
+    % \hline
+    % \textbf{randBut} & \textbf{Key{[}3{]}} & \\ 
+    % \hline
+    % \endhead
+    hiLowBut & Key{[}0{]} & \\ 
+    \hline
+    \end{longtable}
 
-randBut & Key{[}3{]} & \\
-\midrule()
-\endhead
-\begin{minipage}[t]{\linewidth}\raggedright
-hiLowBut
-\end{minipage} & Key{[}0{]} & \\
-\bottomrule()
-\end{longtable}
 
-\begin{longtable}[]{@{}
-|  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2499}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2499}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2501}} |
->{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2501}}|@{}}
-\toprule()
-\begin{minipage}[b]{\linewidth}\raggedright
-G{[}3{]}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-G{[}2{]}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-G{[}1{]}
-\end{minipage} &
-\begin{minipage}[b]{\linewidth}\raggedright
-G{[}0{]}
-\end{minipage} \\
-\midrule()
-\endhead
-& & & \\
-\bottomrule()
-\end{longtable}
+% \begin{longtable}[]{@{}
+% |  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3334}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3334}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}|@{}}
+% \toprule()
 
-Complete the pin-assignment in Quartus, compile your design and download to the
+% randBut & Key{[}3{]} & \\
+% \midrule()
+% \endhead
+% \begin{minipage}[t]{\linewidth}\raggedright
+% hiLowBut
+% \end{minipage} & Key{[}0{]} & \\
+% \bottomrule()
+% \end{longtable}
+
+\begin{longtable}{|c|c|c|c|}
+    \hline
+    \textbf{G{[}3{]}} & \textbf{G{[}2{]}} & \textbf{G{[}1{]}} & \textbf{G{[}0{]}} \\ 
+    \hline
+    % \endfirsthead
+    % \hline
+    % \textbf{G{[}3{]}} & \textbf{G{[}2{]}} & \textbf{G{[}1{]}} & \textbf{G{[}0{]}} \\ 
+    % \hline
+    % \endhead
+     & & & \\ 
+    \hline
+    \end{longtable}
+
+% \begin{longtable}[]{@{}
+% |  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2499}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2499}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2501}} |
+% >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2501}}|@{}}
+% \toprule()
+% \begin{minipage}[b]{\linewidth}\raggedright
+% G{[}3{]}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% G{[}2{]}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% G{[}1{]}
+% \end{minipage} &
+% \begin{minipage}[b]{\linewidth}\raggedright
+% G{[}0{]}
+% \end{minipage} \\
+% \midrule()
+% \endhead
+% & & & \\
+% \bottomrule()
+% \end{longtable}
+
+Complete the pin-assignment in Questa, compile your design and download to the
 FGPA development boards.  If you are having difficulty getting your circuit to work
 correctly, please refer to Section~\ref{section:guessGameDebugging} for some
 useful debugging tips.
@@ -685,7 +768,7 @@ comments.
 \item A completed Table~\ref{table:lfsrOperations}.
 \item
 \protect\hyperlink{lfsr_testbench}{Link} Complete the testbench for
-the lfsr module. Create timing diagram that asserts the four inputs
+the LFSR module. Create timing diagram that asserts the four inputs
 listed in Table~\ref{table:lfsrOperations} waiting \hdl{\#20} between inputs. Zoom to fill the
 available horizontal space with the waveform. Color inputs green and
 outputs red. Switch radix to unsigned decimal for input and output
